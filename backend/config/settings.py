@@ -123,8 +123,6 @@ CSRF_TRUSTED_ORIGINS = _split_env(
     'http://localhost:8000,http://127.0.0.1:8000',
 )
 
-SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
-
 REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': (
         'rest_framework_simplejwt.authentication.JWTAuthentication',
@@ -164,3 +162,14 @@ STATIC_ROOT = os.getenv('STATIC_ROOT', BASE_DIR / 'staticfiles')
 
 MEDIA_URL = 'media/'
 MEDIA_ROOT = os.getenv('MEDIA_ROOT', BASE_DIR / 'media')
+
+if os.getenv('USE_HTTPS') == 'True':
+    # Indica ao Django que a requisição chegou ao nginx via HTTPS
+    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+    # Redireciona requisições HTTP para HTTPS
+    SECURE_SSL_REDIRECT = True
+    # Cookies de sessão e CSRF enviados apenas por HTTPS
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    # HSTS: o navegador passa a usar apenas HTTPS por 1 hora
+    SECURE_HSTS_SECONDS = 3600
