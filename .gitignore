@@ -19,10 +19,11 @@ dist-ssr/
 *.local
 .vercel/
 
-# Variáveis de ambiente (commite só o .env.example)
+# Variáveis de ambiente (commite só o .env.example / .env.exemplo)
 .env
 .env.*
 !.env.example
+!.env.exemplo
 
 # Logs
 logs/
