@@ -63,7 +63,7 @@ export default function CadastroPage() {
       <div className="surface surface-padded">
         <div className="auth-header">
           <div className="auth-brand">
-            <BrandLogo size={46} className="brand-logo-svg" />
+            <BrandLogo size={56} className="brand-logo-svg" />
           </div>
           <h1>Criar conta</h1>
           <p className="page-subtitle">

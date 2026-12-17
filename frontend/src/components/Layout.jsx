@@ -104,7 +104,7 @@ export default function Layout() {
       <header className="site-header">
         <div className="container header-inner">
           <Link to={isAdmin ? '/moderacao' : '/'} className="brand-link">
-            <BrandLogo size={38} className="brand-logo-svg" />
+            <BrandLogo size={44} className="brand-logo-svg" />
             <span className="brand-wordmark">Livro de Receitas</span>
           </Link>
 
@@ -142,7 +142,7 @@ export default function Layout() {
       <footer className="site-footer">
         <div className="container footer-inner">
           <span className="footer-brand">
-            <BrandLogo size={24} className="brand-logo-svg" />
+            <BrandLogo size={28} className="brand-logo-svg" />
             <span>Livro de Receitas — Comunidade culinária</span>
           </span>
           <span>Receitas revisadas antes de ir ao ar</span>

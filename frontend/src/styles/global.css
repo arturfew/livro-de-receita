@@ -192,13 +192,12 @@ p {
 
 .brand-logo-svg {
   flex-shrink: 0;
-  border-radius: 9px;
-  box-shadow: var(--shadow-xs);
+  filter: drop-shadow(0 2px 5px rgba(19, 34, 56, 0.14));
   transition: transform var(--duration-fast) var(--ease-out);
 }
 
 .brand-link:hover .brand-logo-svg {
-  transform: translateY(-1px);
+  transform: translateY(-1px) rotate(-3deg);
 }
 
 .brand-wordmark {
