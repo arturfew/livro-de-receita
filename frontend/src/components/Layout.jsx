@@ -13,6 +13,7 @@ import {
   X,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { BrandLogo } from './BrandLogo';
 
 export default function Layout() {
   const { user, isAuthenticated, isAdmin, pendingModerationCount } = useAuth();
@@ -103,10 +104,8 @@ export default function Layout() {
       <header className="site-header">
         <div className="container header-inner">
           <Link to={isAdmin ? '/moderacao' : '/'} className="brand-link">
-            <span className="brand-mark" aria-hidden="true">
-              <BookOpen size={19} strokeWidth={2.2} />
-            </span>
-            <span>Livro de Receitas</span>
+            <BrandLogo size={38} className="brand-logo-svg" />
+            <span className="brand-wordmark">Livro de Receitas</span>
           </Link>
 
           <nav className="nav-desktop" aria-label="Navegação principal">
@@ -142,7 +141,10 @@ export default function Layout() {
 
       <footer className="site-footer">
         <div className="container footer-inner">
-          <span>Livro de Receitas — Comunidade culinária</span>
+          <span className="footer-brand">
+            <BrandLogo size={24} className="brand-logo-svg" />
+            <span>Livro de Receitas — Comunidade culinária</span>
+          </span>
           <span>Receitas revisadas antes de ir ao ar</span>
         </div>
       </footer>

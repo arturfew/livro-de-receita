@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { AlertCircle, LogIn } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
+import { BrandLogo } from '../components/BrandLogo';
 import { getFieldError } from '../utils/format';
 
 export default function LoginPage() {
@@ -60,6 +61,9 @@ export default function LoginPage() {
     <div className="auth-wrapper">
       <div className="surface surface-padded">
         <div className="auth-header">
+          <div className="auth-brand">
+            <BrandLogo size={46} className="brand-logo-svg" />
+          </div>
           <h1>Entrar</h1>
           <p className="page-subtitle">
             Acesse sua conta para escrever receitas, salvar favoritas e avaliar pratos.

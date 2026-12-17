@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { AlertCircle, UserPlus } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
+import { BrandLogo } from '../components/BrandLogo';
 import { getFieldError } from '../utils/format';
 
 export default function CadastroPage() {
@@ -61,6 +62,9 @@ export default function CadastroPage() {
     <div className="auth-wrapper">
       <div className="surface surface-padded">
         <div className="auth-header">
+          <div className="auth-brand">
+            <BrandLogo size={46} className="brand-logo-svg" />
+          </div>
           <h1>Criar conta</h1>
           <p className="page-subtitle">
             Cadastre-se gratuitamente para publicar suas receitas e salvar as favoritas.

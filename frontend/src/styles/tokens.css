@@ -1,47 +1,61 @@
 :root {
-  /* Palette — Editorial Culinary Paper */
-  --bg-canvas: #faf6f0;
-  --bg-surface: #fffdf9;
-  --bg-subtle: #f2eae0;
-  --bg-hover: #e9dfd1;
-  --bg-inset: #f6f0e7;
+  /* Palette — Azulejo & Cozinha (Vermelho Páprica, Amarelo Açafrão e Azul Cobalto) */
+  --bg-canvas: #fbf8f3;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1f4f9;
+  --bg-hover: #e5ebf5;
+  --bg-inset: #f6f2ea;
 
-  --ink-primary: #241d18;
-  --ink-secondary: #584b41;
-  --ink-muted: #6f6053;
+  --ink-primary: #132238;
+  --ink-secondary: #3d4e66;
+  --ink-muted: #5b6b82;
 
-  --border-subtle: #e6ddd0;
-  --border-strong: #d2c4b1;
+  --border-subtle: #e2e7f0;
+  --border-strong: #c5cfe0;
 
-  /* Primary Accent — Terracotta */
-  --accent: #b34522;
-  --accent-hover: #94371a;
-  --accent-active: #7d2e15;
-  --accent-soft: #fbece6;
-  --accent-border: #efc7b8;
-  --accent-ink: #8a3114;
+  /* Primary Action — Vermelho Páprica */
+  --accent: #c9332b;
+  --accent-hover: #a92620;
+  --accent-active: #8d1e19;
+  --accent-soft: #fceceb;
+  --accent-border: #f3c1bd;
+  --accent-ink: #9c2019;
+
+  /* Structural Brand — Azul Cobalto */
+  --brand-blue: #1b498b;
+  --brand-blue-hover: #14386d;
+  --brand-blue-soft: #eaf1fb;
+  --brand-blue-border: #bdd2f0;
+  --brand-blue-ink: #153b73;
+
+  /* Highlight Accent — Amarelo Açafrão */
+  --gold: #f2b422;
+  --gold-strong: #d9940b;
+  --gold-soft: #fef5da;
+  --gold-border: #f0d076;
+  --gold-ink: #7a4f00;
 
   /* Semantic States */
-  --success: #245c42;
-  --success-bg: #e7f3ec;
-  --success-border: #bfdccc;
+  --success: #1f5c3f;
+  --success-bg: #e6f4ec;
+  --success-border: #b8dac6;
 
-  --warning: #8a5508;
-  --warning-bg: #fdf3dc;
-  --warning-border: #efd79f;
+  --warning: var(--gold-ink);
+  --warning-bg: var(--gold-soft);
+  --warning-border: var(--gold-border);
 
   --danger: #b42318;
   --danger-hover: #911c13;
   --danger-bg: #fcebe9;
   --danger-border: #f2c2bc;
 
-  --neutral-badge-ink: #4e433a;
-  --neutral-badge-bg: #efe7dc;
-  --neutral-badge-border: #ddd0bf;
+  --neutral-badge-ink: #384961;
+  --neutral-badge-bg: #edf1f7;
+  --neutral-badge-border: #d0d9e8;
 
-  --star: #c2760c;
-  --heart: #c63737;
-  --heart-bg: #fdecec;
+  --star: #e0990b;
+  --heart: #c9332b;
+  --heart-bg: #fceceb;
 
   /* Typography */
   --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
@@ -50,17 +64,17 @@
 
   /* Spacing & Sizing */
   --container-max: 1160px;
-  --header-height: 68px;
+  --header-height: 70px;
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 14px;
   --radius-pill: 999px;
 
   /* Elevation */
-  --shadow-xs: 0 1px 2px rgba(36, 29, 24, 0.05);
-  --shadow-sm: 0 2px 8px rgba(36, 29, 24, 0.06);
-  --shadow-md: 0 8px 24px rgba(36, 29, 24, 0.09);
-  --shadow-lg: 0 16px 40px rgba(36, 29, 24, 0.14);
+  --shadow-xs: 0 1px 2px rgba(19, 34, 56, 0.05);
+  --shadow-sm: 0 2px 8px rgba(19, 34, 56, 0.07);
+  --shadow-md: 0 8px 24px rgba(19, 34, 56, 0.1);
+  --shadow-lg: 0 16px 40px rgba(19, 34, 56, 0.15);
 
   /* Motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
