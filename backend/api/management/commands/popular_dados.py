@@ -1,5 +1,6 @@
 from datetime import timedelta
 from io import BytesIO
+from pathlib import Path
 
 from django.contrib.auth.models import User
 from django.core.files.base import ContentFile
@@ -20,12 +21,15 @@ CORES_CATEGORIA = {
 }
 
 
+SEED_IMAGES_DIR = Path(__file__).resolve().parent / 'seed_images'
+
+
 def gerar_imagem_receita(titulo: str, categoria: str) -> ContentFile:
     primaria, secundaria = CORES_CATEGORIA.get(categoria, ((55, 65, 81), (243, 244, 246)))
     img = Image.new('RGB', (800, 600), color=secundaria)
     draw = ImageDraw.Draw(img)
 
-    # Faixas decorativas para dar identidade visual à imagem de exemplo
+    # Faixas decorativas de fallback caso a foto de seed não esteja disponível
     draw.rectangle([0, 0, 800, 140], fill=primaria)
     draw.ellipse([270, 185, 530, 445], fill=primaria, outline=(255, 255, 255), width=8)
     draw.ellipse([325, 240, 475, 390], fill=secundaria)
@@ -37,6 +41,14 @@ def gerar_imagem_receita(titulo: str, categoria: str) -> ContentFile:
     return ContentFile(buffer.getvalue(), name=nome_arquivo)
 
 
+def obter_imagem_receita(titulo: str, categoria: str) -> ContentFile:
+    nome_arquivo = f'{slugify(titulo)}.jpg'
+    caminho_seed = SEED_IMAGES_DIR / nome_arquivo
+    if caminho_seed.is_file():
+        return ContentFile(caminho_seed.read_bytes(), name=nome_arquivo)
+    return gerar_imagem_receita(titulo, categoria)
+
+
 class Command(BaseCommand):
     help = 'Popula o banco com usuários, 6 categorias, 15 receitas com fotos, avaliações e favoritos.'
 
@@ -45,6 +57,11 @@ class Command(BaseCommand):
             '--limpar',
             action='store_true',
             help='Remove receitas, categorias, avaliações e favoritos existentes antes de popular.',
+        )
+        parser.add_argument(
+            '--atualizar-fotos',
+            action='store_true',
+            help='Substitui as fotos das receitas de exemplo pelas imagens atuais em seed_images.',
         )
 
     def handle(self, *args, **options):
@@ -475,6 +492,7 @@ class Command(BaseCommand):
             },
         ]
 
+        atualizar_fotos = options['atualizar_fotos']
         receitas_por_titulo = {}
         for item in receitas_spec:
             receita, created = Receita.objects.get_or_create(
@@ -494,8 +512,10 @@ class Command(BaseCommand):
                     'publicada_em': item['publicada_em'],
                 },
             )
-            if created or not receita.foto:
-                foto = gerar_imagem_receita(item['titulo'], item['categoria'])
+            if created or not receita.foto or atualizar_fotos:
+                foto = obter_imagem_receita(item['titulo'], item['categoria'])
+                if receita.foto:
+                    receita.foto.delete(save=False)
                 receita.foto.save(foto.name, foto, save=True)
             receitas_por_titulo[item['titulo']] = receita
 

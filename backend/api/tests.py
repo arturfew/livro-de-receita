@@ -742,6 +742,7 @@ class DocumentacaoESeedTests(BaseAPITestCase):
     def test_comando_popular_dados_completo_e_idempotente(self):
         call_command('popular_dados', '--limpar', verbosity=0)
         call_command('popular_dados', verbosity=0)
+        call_command('popular_dados', '--atualizar-fotos', verbosity=0)
 
         self.assertEqual(Categoria.objects.count(), 6)
         self.assertEqual(Receita.objects.count(), 15)
@@ -758,5 +759,8 @@ class DocumentacaoESeedTests(BaseAPITestCase):
         rejeitada = Receita.objects.filter(status=Receita.Status.REJEITADA).first()
         self.assertTrue(bool(rejeitada.motivo_rejeicao))
         self.assertTrue(all(bool(r.foto) for r in Receita.objects.all()))
+        for receita in Receita.objects.all():
+            with Image.open(receita.foto.path) as img:
+                self.assertEqual(img.size, (960, 720))
         self.assertGreater(Avaliacao.objects.count(), 0)
         self.assertGreater(Favorito.objects.count(), 0)
